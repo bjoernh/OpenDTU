@@ -168,6 +168,15 @@ bool ConfigurationClass::write()
         module["name"] = config.Logging.Modules[i].Name;
     }
 
+    JsonObject httppush = doc["httppush"].to<JsonObject>();
+    httppush["enabled"] = config.HttpPush.Enabled;
+    httppush["url"] = config.HttpPush.Url;
+    httppush["auth_token"] = config.HttpPush.AuthToken;
+    httppush["auth_header_name"] = config.HttpPush.AuthHeaderName;
+    httppush["publish_interval"] = config.HttpPush.PublishInterval;
+    httppush["retry_attempts"] = config.HttpPush.RetryAttempts;
+    httppush["request_timeout"] = config.HttpPush.RequestTimeout;
+
     if (!Utils::checkJsonAlloc(doc, __FUNCTION__, __LINE__)) {
         return false;
     }
@@ -357,6 +366,15 @@ bool ConfigurationClass::read()
         strlcpy(config.Logging.Modules[i].Name, module["name"] | "", sizeof(config.Logging.Modules[i].Name));
         config.Logging.Modules[i].Level = module["level"] | ESP_LOG_VERBOSE;
     }
+
+    JsonObject httppush = doc["httppush"];
+    config.HttpPush.Enabled = httppush["enabled"] | HTTP_PUSH_ENABLED;
+    strlcpy(config.HttpPush.Url, httppush["url"] | HTTP_PUSH_URL, sizeof(config.HttpPush.Url));
+    strlcpy(config.HttpPush.AuthToken, httppush["auth_token"] | HTTP_PUSH_AUTH_TOKEN, sizeof(config.HttpPush.AuthToken));
+    strlcpy(config.HttpPush.AuthHeaderName, httppush["auth_header_name"] | HTTP_PUSH_AUTH_HEADER, sizeof(config.HttpPush.AuthHeaderName));
+    config.HttpPush.PublishInterval = httppush["publish_interval"] | HTTP_PUSH_PUBLISH_INTERVAL;
+    config.HttpPush.RetryAttempts = httppush["retry_attempts"] | HTTP_PUSH_RETRY_ATTEMPTS;
+    config.HttpPush.RequestTimeout = httppush["request_timeout"] | HTTP_PUSH_REQUEST_TIMEOUT;
 
     f.close();
 

@@ -6,6 +6,7 @@ import DtuAdminView from '@/views/DtuAdminView.vue';
 import ErrorView from '@/views/ErrorView.vue';
 import FirmwareUpgradeView from '@/views/FirmwareUpgradeView.vue';
 import HomeView from '@/views/HomeView.vue';
+import HttpPushAdminView from '@/views/HttpPushAdminView.vue';
 import InverterAdminView from '@/views/InverterAdminView.vue';
 import LoginView from '@/views/LoginView.vue';
 import MaintenanceRebootView from '@/views/MaintenanceRebootView.vue';
@@ -91,6 +92,11 @@ const router = createRouter({
             path: '/settings/mqtt',
             name: 'MqTT Settings',
             component: MqttAdminView,
+        },
+        {
+            path: '/settings/httppush',
+            name: 'HTTP Push Settings',
+            component: HttpPushAdminView,
         },
         {
             path: '/settings/inverter',

@@ -8,7 +8,7 @@
 #include <mutex>
 
 #define CONFIG_FILENAME "/config.json"
-#define CONFIG_VERSION 0x00011e00 // 0.1.30 // make sure to clean all after change
+#define CONFIG_VERSION 0x00011f00 // 0.1.31 // make sure to clean all after change
 
 #define WIFI_MAX_SSID_STRLEN 32
 #define WIFI_MAX_PASSWORD_STRLEN 64
@@ -39,6 +39,10 @@
 
 #define LOG_MODULE_COUNT 16
 #define LOG_MODULE_NAME_STRLEN 32
+
+#define HTTP_PUSH_MAX_URL_STRLEN 256
+#define HTTP_PUSH_MAX_TOKEN_STRLEN 128
+#define HTTP_PUSH_MAX_HEADER_NAME_STRLEN 64
 
 struct CHANNEL_CONFIG_T {
     uint16_t MaxChannelPower;
@@ -180,6 +184,16 @@ struct CONFIG_T {
             int8_t Level;
         } Modules[LOG_MODULE_COUNT];
     } Logging;
+
+    struct {
+        bool Enabled;
+        char Url[HTTP_PUSH_MAX_URL_STRLEN + 1];
+        char AuthToken[HTTP_PUSH_MAX_TOKEN_STRLEN + 1];
+        char AuthHeaderName[HTTP_PUSH_MAX_HEADER_NAME_STRLEN + 1];
+        uint32_t PublishInterval;
+        uint8_t RetryAttempts;
+        uint32_t RequestTimeout;
+    } HttpPush;
 };
 
 class ConfigurationClass {

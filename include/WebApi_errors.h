@@ -97,4 +97,13 @@ enum WebApiError {
 
     HardwareBase = 12000,
     HardwarePinMappingLength,
+
+    HttpPushBase = 13000,
+    HttpPushUrlLength,
+    HttpPushUrlInvalid,
+    HttpPushAuthTokenLength,
+    HttpPushAuthHeaderLength,
+    HttpPushPublishInterval,
+    HttpPushRetryAttempts,
+    HttpPushRequestTimeout,
 };
