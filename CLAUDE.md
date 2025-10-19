@@ -164,3 +164,4 @@ If upgrading from versions before 15.03.2023, the ESP32 partition table must be 
 - Compiler warnings enabled: `-Wall -Wextra -Wunused -Wmisleading-indentation -Wduplicated-cond -Wlogical-op -Wnull-dereference`
 - Frontend: ESLint + Prettier configured in `webapp/`
 - Use ESP-IDF logging macros (`ESP_LOGI`, `ESP_LOGD`, etc.) not Serial.print()
+- run "npm run build" before building the firmware to build the current frontend package for the firmware

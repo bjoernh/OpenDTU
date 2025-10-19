@@ -685,6 +685,7 @@
         "Module": "Module",
         "Module_CORE": "Noyau ESP-IDF",
         "Module_hoymiles": "RF Hoymiles",
+        "Module_httppush": "HTTP Push",
         "Module_mqtt": "Client MQTT",
         "Module_network": "Réseau",
         "Module_webapi": "API Web",

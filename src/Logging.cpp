@@ -12,9 +12,10 @@ static const char* TAG = "logging";
 
 LoggingClass::LoggingClass()
 {
-    _configurableModules.reserve(5);
+    _configurableModules.reserve(6);
     _configurableModules.push_back("CORE");
     _configurableModules.push_back("hoymiles");
+    _configurableModules.push_back("httppush");
     _configurableModules.push_back("mqtt");
     _configurableModules.push_back("network");
     _configurableModules.push_back("webapi");

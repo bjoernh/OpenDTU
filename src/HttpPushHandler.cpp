@@ -43,19 +43,25 @@ void HttpPushHandlerClass::loop()
 {
     const CONFIG_T& config = Configuration.get();
 
+    ESP_LOGD(TAG, "HTTP Push loop called. Enabled: %d, URL: %s", config.HttpPush.Enabled, config.HttpPush.Url);
+
     // Update interval if it changed
     if (_lastPublishInterval != config.HttpPush.PublishInterval) {
         _lastPublishInterval = config.HttpPush.PublishInterval;
         _loopTask.setInterval(config.HttpPush.PublishInterval * TASK_SECOND);
+        ESP_LOGI(TAG, "Publish interval changed to %d seconds", config.HttpPush.PublishInterval);
     }
 
     // Check if enabled status changed
     if (_lastEnabled != config.HttpPush.Enabled) {
         _lastEnabled = config.HttpPush.Enabled;
         if (config.HttpPush.Enabled) {
-            ESP_LOGI(TAG, "HTTP Push enabled");
+            ESP_LOGI(TAG, "HTTP Push enabled dynamically");
+            _loopTask.enable();
+            ESP_LOGI(TAG, "Loop task enabled, will push every %d seconds", config.HttpPush.PublishInterval);
         } else {
-            ESP_LOGI(TAG, "HTTP Push disabled");
+            ESP_LOGI(TAG, "HTTP Push disabled dynamically");
+            _loopTask.disable();
             return;
         }
     }
@@ -68,6 +74,7 @@ void HttpPushHandlerClass::loop()
 
     // Skip if disabled
     if (!config.HttpPush.Enabled) {
+        ESP_LOGD(TAG, "HTTP Push is disabled, skipping");
         return;
     }
 
@@ -79,7 +86,7 @@ void HttpPushHandlerClass::loop()
 
     // Check if network is connected
     if (!NetworkSettings.isConnected()) {
-        ESP_LOGD(TAG, "Network not connected, skipping push");
+        ESP_LOGW(TAG, "Network not connected, skipping push");
         _loopTask.forceNextIteration();
         return;
     }
@@ -93,9 +100,11 @@ void HttpPushHandlerClass::loop()
 
     // Check if we need to apply backoff delay
     if (_backoffDelay > 0 && (millis() - _lastPushAttempt) < _backoffDelay) {
-        ESP_LOGD(TAG, "In backoff period, waiting...");
+        ESP_LOGD(TAG, "In backoff period, waiting %lu ms...", _backoffDelay - (millis() - _lastPushAttempt));
         return;
     }
+
+    ESP_LOGI(TAG, "All checks passed, performing push...");
 
     // Perform the push
     pushData();
@@ -107,17 +116,20 @@ void HttpPushHandlerClass::pushData()
 
     _lastPushAttempt = millis();
 
-    ESP_LOGI(TAG, "Preparing to push data to %s", config.HttpPush.Url);
+    ESP_LOGI(TAG, "=== Starting HTTP Push ===");
+    ESP_LOGI(TAG, "Target URL: %s", config.HttpPush.Url);
+    ESP_LOGI(TAG, "Retry attempts: %d/%d", _currentRetryCount, config.HttpPush.RetryAttempts);
 
-    // Build JSON payload (will be implemented in Subtask 3)
+    // Build JSON payload
     String payload = buildJsonPayload();
 
     if (payload.length() == 0) {
-        ESP_LOGW(TAG, "Empty payload, skipping push");
+        ESP_LOGW(TAG, "Empty payload (no inverter data available), skipping push");
         return;
     }
 
-    ESP_LOGD(TAG, "Payload size: %d bytes", payload.length());
+    ESP_LOGI(TAG, "Payload built: %d bytes", payload.length());
+    ESP_LOGD(TAG, "Payload preview: %s", payload.substring(0, min(200, (int)payload.length())).c_str());
 
     // Send HTTP request (will be fully implemented in Subtask 4)
     bool success = sendHttpRequest(payload);
@@ -307,15 +319,25 @@ bool HttpPushHandlerClass::sendHttpRequest(const String& payload)
 {
     const CONFIG_T& config = Configuration.get();
 
-    ESP_LOGI(TAG, "Sending HTTP POST to %s", config.HttpPush.Url);
+    ESP_LOGI(TAG, "--- Sending HTTP POST ---");
+    ESP_LOGI(TAG, "URL: %s", config.HttpPush.Url);
+    ESP_LOGI(TAG, "Timeout: %d ms", config.HttpPush.RequestTimeout);
+    ESP_LOGI(TAG, "Payload size: %d bytes", payload.length());
 
     // Create HTTP client if not exists
     if (!_httpClient) {
         _httpClient = std::make_unique<HTTPClient>();
+        ESP_LOGD(TAG, "HTTP client created");
     }
 
     // Configure HTTP client
-    _httpClient->begin(config.HttpPush.Url);
+    bool beginResult = _httpClient->begin(config.HttpPush.Url);
+    if (!beginResult) {
+        ESP_LOGE(TAG, "Failed to begin HTTP client (invalid URL?)");
+        return false;
+    }
+    ESP_LOGD(TAG, "HTTP client initialized");
+
     _httpClient->setTimeout(config.HttpPush.RequestTimeout);
 
     // Set headers
