@@ -128,6 +128,11 @@ const router = createRouter({
             component: LoggingAdminView,
         },
         {
+            path: '/settings/httppush',
+            name: 'HTTP Push',
+            component: HttpPushAdminView,
+        },
+        {
             path: '/maintenance/reboot',
             name: 'Device Reboot',
             component: MaintenanceRebootView,

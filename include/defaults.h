@@ -112,4 +112,11 @@
 
 #define MAX_INVERTER_LIMIT 2250
 
+#define HTTP_PUSH_ENABLED false
+#define HTTP_PUSH_URL ""
+#define HTTP_PUSH_TOKEN ""
+#define HTTP_PUSH_INTERVAL 30U
+#define HTTP_PUSH_RETRY_ATTEMPTS 3U
+#define HTTP_PUSH_TIMEOUT 5000U
+
 #define LANG_PACK_SUFFIX ".lang.json"

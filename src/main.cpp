@@ -7,6 +7,7 @@
 #include "Display_Graphic.h"
 #include "I18n.h"
 #include "InverterSettings.h"
+#include "HttpPushHandler.h"
 #include "Led_Single.h"
 #include "Logging.h"
 #include "MessageOutput.h"
@@ -110,6 +111,7 @@ void setup()
     MqttHandleInverter.init(scheduler);
     MqttHandleInverterTotal.init(scheduler);
     MqttHandleHass.init(scheduler);
+    HttpPushHandler.init(scheduler);
 
     // Initialize WebApi
     ESP_LOGI(TAG, "Initializing WebApi...");

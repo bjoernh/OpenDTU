@@ -708,6 +708,28 @@
         "log_warn": "(W) Warnung",
         "log_info": "(I) Info",
         "log_debug": "(D) Debug",
-        "log_verbose": "(V) Ausführlich"
+        "log_verbose": "(V) Verbose"
+    },
+    "httppushadmin": {
+        "HttpPushSettings": "HTTP Push Einstellungen",
+        "HttpPushConfiguration": "HTTP Push Konfiguration",
+        "Enabled": "HTTP Push aktivieren",
+        "EndpointUrl": "API Endpoint URL",
+        "ApiToken": "API Token",
+        "PushInterval": "Push Intervall (Sekunden)",
+        "RetryAttempts": "Wiederholungsversuche",
+        "Timeout": "Timeout (Millisekunden)",
+        "Seconds": "Sekunden",
+        "Milliseconds": "Millisekunden",
+        "EndpointUrlHint": "Die vollständige URL zum HTTP API Endpoint",
+        "ApiTokenHint": "Authentifizierungs-Token für die API",
+        "PushIntervalHint": "Wie oft Daten an die API gesendet werden (mindestens 10 Sekunden)",
+        "RetryAttemptsHint": "Anzahl der Wiederholungsversuche bei fehlgeschlagenen Anfragen",
+        "TimeoutHint": "HTTP Anfrage Timeout in Millisekunden (1000-30000)",
+        "TestConnection": "Verbindung testen",
+        "ConfigSaved": "Konfiguration erfolgreich gespeichert",
+        "LoadConfigError": "Fehler beim Laden der Konfiguration",
+        "SaveConfigError": "Fehler beim Speichern der Konfiguration",
+        "ConnectionTestNotImplemented": "Verbindungstest noch nicht implementiert"
     }
 }

@@ -128,6 +128,14 @@ bool ConfigurationClass::write()
     display["diagram_duration"] = config.Display.Diagram.Duration;
     display["diagram_mode"] = config.Display.Diagram.Mode;
 
+    JsonObject httppush = device["httppush"].to<JsonObject>();
+    httppush["enabled"] = config.HttpPush.Enabled;
+    httppush["url"] = config.HttpPush.Url;
+    httppush["token"] = config.HttpPush.Token;
+    httppush["push_interval"] = config.HttpPush.PushInterval;
+    httppush["retry_attempts"] = config.HttpPush.RetryAttempts;
+    httppush["timeout"] = config.HttpPush.Timeout;
+
     JsonArray leds = device["led"].to<JsonArray>();
     for (uint8_t i = 0; i < PINMAPPING_LED_COUNT; i++) {
         JsonObject led = leds.add<JsonObject>();
@@ -294,6 +302,14 @@ bool ConfigurationClass::read()
     config.Mqtt.Hass.IndividualPanels = mqtt_hass["individual_panels"] | MQTT_HASS_INDIVIDUALPANELS;
     strlcpy(config.Mqtt.Hass.Topic, mqtt_hass["topic"] | MQTT_HASS_TOPIC, sizeof(config.Mqtt.Hass.Topic));
 
+    JsonObject httppush = doc["httppush"];
+    config.HttpPush.Enabled = httppush["enabled"] | HTTP_PUSH_ENABLED;
+    strlcpy(config.HttpPush.Url, httppush["url"] | HTTP_PUSH_URL, sizeof(config.HttpPush.Url));
+    strlcpy(config.HttpPush.Token, httppush["token"] | HTTP_PUSH_TOKEN, sizeof(config.HttpPush.Token));
+    config.HttpPush.PushInterval = httppush["push_interval"] | HTTP_PUSH_INTERVAL;
+    config.HttpPush.RetryAttempts = httppush["retry_attempts"] | HTTP_PUSH_RETRY_ATTEMPTS;
+    config.HttpPush.Timeout = httppush["timeout"] | HTTP_PUSH_TIMEOUT;
+
     JsonObject dtu = doc["dtu"];
     config.Dtu.Serial = dtu["serial"] | DTU_SERIAL;
     config.Dtu.PollInterval = dtu["poll_interval"] | DTU_POLL_INTERVAL;
@@ -459,6 +475,11 @@ void ConfigurationClass::migrate()
         config.Logging.Default = ESP_LOG_VERBOSE;
         strlcpy(config.Logging.Modules[0].Name, "CORE", sizeof(config.Logging.Modules[0].Name));
         config.Logging.Modules[0].Level = ESP_LOG_ERROR;
+    }
+
+    if (config.Cfg.Version < 0x00011e01) {
+        // HTTP push configuration added in version 0.1.31
+        // Default values are already set by the defaults, so no migration needed
     }
 
     f.close();

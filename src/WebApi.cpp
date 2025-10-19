@@ -5,6 +5,7 @@
 #include "WebApi.h"
 #include "Configuration.h"
 #include "defaults.h"
+#include "WebApi_httppush.h"
 #include <AsyncJson.h>
 
 #undef TAG
@@ -39,6 +40,7 @@ void WebApiClass::init(Scheduler& scheduler)
     _webApiWebapp.init(_server, scheduler);
     _webApiWsConsole.init(_server, scheduler);
     _webApiWsLive.init(_server, scheduler);
+    _webApiHttpPush.init(_server, scheduler);
 
     _server.begin();
 }

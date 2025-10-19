@@ -710,5 +710,27 @@
         "log_info": "(I) Info",
         "log_debug": "(D) Debug",
         "log_verbose": "(V) Verbose"
+    },
+    "httppushadmin": {
+        "HttpPushSettings": "HTTP Push Settings",
+        "HttpPushConfiguration": "HTTP Push Configuration",
+        "Enabled": "Enable HTTP Push",
+        "EndpointUrl": "API Endpoint URL",
+        "ApiToken": "API Token",
+        "PushInterval": "Push Interval (seconds)",
+        "RetryAttempts": "Retry Attempts",
+        "Timeout": "Timeout (milliseconds)",
+        "Seconds": "seconds",
+        "Milliseconds": "milliseconds",
+        "EndpointUrlHint": "The full URL to the HTTP API endpoint",
+        "ApiTokenHint": "Authentication token for the API",
+        "PushIntervalHint": "How often to push data to the API (minimum 10 seconds)",
+        "RetryAttemptsHint": "Number of retry attempts on failed requests",
+        "TimeoutHint": "HTTP request timeout in milliseconds (1000-30000)",
+        "TestConnection": "Test Connection",
+        "ConfigSaved": "Configuration saved successfully",
+        "LoadConfigError": "Failed to load configuration",
+        "SaveConfigError": "Failed to save configuration",
+        "ConnectionTestNotImplemented": "Connection test not implemented yet"
     }
 }

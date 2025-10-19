@@ -8,7 +8,7 @@
 #include <mutex>
 
 #define CONFIG_FILENAME "/config.json"
-#define CONFIG_VERSION 0x00011e00 // 0.1.30 // make sure to clean all after change
+#define CONFIG_VERSION 0x00011e01 // 0.1.31 // Updated for HTTP API push feature
 
 #define WIFI_MAX_SSID_STRLEN 32
 #define WIFI_MAX_PASSWORD_STRLEN 64
@@ -36,6 +36,9 @@
 
 #define DEV_MAX_MAPPING_NAME_STRLEN 63
 #define LOCALE_STRLEN 2
+
+#define HTTP_MAX_URL_STRLEN 255
+#define HTTP_MAX_TOKEN_STRLEN 255
 
 #define LOG_MODULE_COUNT 16
 #define LOG_MODULE_NAME_STRLEN 32
@@ -169,6 +172,15 @@ struct CONFIG_T {
     struct {
         uint8_t Brightness;
     } Led_Single[PINMAPPING_LED_COUNT];
+
+    struct {
+        bool Enabled;
+        char Url[HTTP_MAX_URL_STRLEN + 1];
+        char Token[HTTP_MAX_TOKEN_STRLEN + 1];
+        uint32_t PushInterval;
+        uint8_t RetryAttempts;
+        uint32_t Timeout;
+    } HttpPush;
 
     INVERTER_CONFIG_T Inverter[INV_MAX_COUNT];
     char Dev_PinMapping[DEV_MAX_MAPPING_NAME_STRLEN + 1];
