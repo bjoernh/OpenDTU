@@ -5,6 +5,28 @@
 [![Yarn Linting](https://github.com/tbnobody/OpenDTU/actions/workflows/yarnlint.yml/badge.svg)](https://github.com/tbnobody/OpenDTU/actions/workflows/yarnlint.yml)
 [![Yarn Prettier](https://github.com/tbnobody/OpenDTU/actions/workflows/yarnprettier.yml/badge.svg)](https://github.com/tbnobody/OpenDTU/actions/workflows/yarnprettier.yml)
 
+
+## FORK
+
+A Modified OpenDTU firmware with HTTP push feature
+
+Pre-Build generic_esp32 firmware can be downloaded from this repo [firmware.http-push.bin](firmware.http-push.bin)
+
+
+### Configuration
+
+Configure HTTP push in OpenDTU's web interface (Settings > HTTP Push Settings):
+
+Image: screenshot of dtu config → /img/opendtu-config.jpg
+
+    Target URL: http://your-backend-host:8000/api/opendtu/measurements
+    Publish Interval: 60
+    Authentication Header Name: X-API-Key
+    Authentication Token: your-api-key-here
+
+The OpenDTU device will automatically push measurement data at configured intervals.
+
+
 ## !! IMPORTANT UPGRADE NOTES !!
 
 If you are upgrading from a version before 15.03.2023 you have to upgrade the partition table of the ESP32. Please follow the [this](docs/UpgradePartition.md) documentation!
